@@ -1,0 +1,11 @@
+fcarbon = 1.#1.e-4
+bbb.fchemygwi = fcarbon
+bbb.fchemygwo = fcarbon
+bbb.fchemyiwi = fcarbon
+bbb.fchemyiwo = fcarbon
+bbb.fphysyiwi = fcarbon
+bbb.fphysyiwo = fcarbon
+bbb.fchemylb = fcarbon
+bbb.fchemyrb = fcarbon
+bbb.fphysylb = fcarbon
+bbb.fphysyrb = fcarbon
