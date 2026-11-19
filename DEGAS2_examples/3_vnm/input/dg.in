@@ -1,0 +1,43 @@
+symmetry cylindrical
+#uedge_mesh ../uedgeInfo/uedata.u
+
+wallfile ./input/wall_+UEDGEboundary.txt
+
+bounds 0.75 2.5  0.0 3.1
+end_prep
+
+#new_zone vacuum
+new_zone plasma
+# polygon for the vaccum in the SOL:
+new_polygon
+   stratum 1
+   wall 1 0 229
+   print_polygon poly_1
+   triangulate_to_zones
+
+new_zone solid
+# polygon for vessel wall for reflection
+new_polygon
+   stratum 2
+   material C
+   recyc_coef 1.0
+   outer 0 1 2 3
+   wall 1 0 175 reverse
+   wall 1 229
+   print_polygon poly_3
+   triangulate_polygon
+
+new_zone exit
+# polygon for core boundary
+new_polygon
+   stratum 3
+   outer 3 0
+   wall 1 175 229 reverse
+   print_polygon poly_c
+   triangulate_to_zones	
+
+polygon_nc_file ./output/polygons.nc
+
+end
+
+

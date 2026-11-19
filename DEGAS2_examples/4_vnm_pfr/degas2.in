@@ -1,0 +1,27 @@
+
+elements_infile ../data/elements.input
+elementsfile ../data/elements.nc
+
+species_infile ../data/species.input
+speciesfile ../data/species.nc
+
+materials_infile ../data/materials.input
+materialsfile ../data/materials.nc
+
+reaction_infile ../data/reactions.input
+reactionfile ../data/reactions.nc
+
+pmi_infile ../data/pmi.input
+pmifile ../data/pmi.nc
+
+problem_infile ./input/pr.input
+problemfile ./output/pr.nc
+
+geometryfile ./output/dg.nc
+
+backgroundfile ./output/bk.nc
+
+tally_infile ./input/tally.input
+tallyfile ./output/tally.nc
+
+outputfile ./output/degas2_output.nc

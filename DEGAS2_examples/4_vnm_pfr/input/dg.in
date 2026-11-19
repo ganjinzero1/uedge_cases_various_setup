@@ -1,0 +1,53 @@
+symmetry cylindrical
+wallfile ./input/walls_vnm_pfr.txt
+bounds 0.75 2.5  0.0 3.1
+end_prep
+# ---- SOL vacuum + vessel wall: identical to 3_vnm ----
+new_zone plasma
+new_polygon
+   stratum 1
+   wall 1 0 229
+   print_polygon poly_1
+   triangulate_to_zones
+new_zone solid
+new_polygon
+   stratum 2
+   material C
+   recyc_coef 1.0
+   outer 0 1 2 3
+   wall 1 0 175 reverse
+   wall 1 229
+   print_polygon poly_2
+   triangulate_polygon
+# ---- UEDGE domain = exit: outer boundary, inner target, PFR boundary, outer target ----
+new_zone exit
+new_polygon
+   stratum 3
+   wall 1 175 229
+   wall 2 0 84
+   print_polygon poly_3
+   triangulate_to_zones
+# ---- PFR vacuum: PFR boundary + PF wall ----
+new_zone plasma
+new_polygon
+   stratum 4
+   wall 2 30 54
+   wall 3 0 45
+   print_polygon poly_4
+   triangulate_to_zones
+# ---- solid below the targets and PF wall ----
+new_zone solid
+new_polygon
+   stratum 5
+   material C
+   recyc_coef 1.0
+   outer 3 0
+   wall 1 229
+   wall 2 0 30
+   wall 3 0 45 reverse
+   wall 2 54 84
+   wall 1 175
+   print_polygon poly_5
+   triangulate_polygon
+polygon_nc_file ./output/polygons.nc
+end

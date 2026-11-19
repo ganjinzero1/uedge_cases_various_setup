@@ -1,0 +1,34 @@
+DEPENDENT VARIABLES
+
+#  Dependent variables            Organization            Spacing
+
+cross_section                     table_eval              log
+reaction_rate                     table_calc              log
+I_0_1*up		          table_calc		  log
+I_0_2*up^2			  table_calc	          log
+sigv_max			  table_external	  linear
+
+INDEPENDENT VARIABLES 
+
+#  Independent          Min.                   Max.            	   No. of    Spacing
+#  Variable                                                    	   Values
+
+1
+specific_energy   	1.98501189902709e-03   1.98501189902709e+5   161  	log
+2 3 4 
+specific_energy         9.92235755215439e-04   9.92235755215439e+4    81	log
+2 3 4   
+specific_temperature	9.92776143811646e-04   9.92776143811646e+4    81  	log 
+
+REACTIONS    
+
+      hh_chargex
+      8.3653916674952e-25 g
+      ../data/Aladdin/data/HH_elastic.dat
+      Data Version 1.0 H + H^+ ORNL quantum charge exchange data.
+      CX H [+0] (G) H [+1] (G) H [+1] (G) H [+0] (G)
+      1 2 3 4
+      XST &!
+---------------------------------------------------------------
+
+

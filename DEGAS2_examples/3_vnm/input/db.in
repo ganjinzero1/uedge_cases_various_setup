@@ -1,0 +1,650 @@
+plasma_file ./input/rb.in
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 2
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 3
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 4
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 5
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 6
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 7
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 8
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 9
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 10
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 11
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 12
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 13
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 14
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 15
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 16
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 17
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 18
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 19
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 20
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 21
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 22
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 23
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 24
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 25
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 26
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 27
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 28
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 29
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 30
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 31
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 32
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 33
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 34
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 35
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 36
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 37
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 38
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 39
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 40
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 41
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 42
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 43
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 44
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 45
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 46
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 47
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 48
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 49
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 50
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 51
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 52
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 53
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 54
+  source_strength 1e+20
+end_source_group
+
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 55
+  source_strength 1e+20
+end_source_group
+

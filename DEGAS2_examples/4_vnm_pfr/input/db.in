@@ -1,0 +1,1016 @@
+plasma_file ./input/rb.in
+
+# sol face of UEDGE cell ix=1
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 54
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=2
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 53
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=3
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 52
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=4
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 51
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=5
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 50
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=6
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 49
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=7
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 48
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=8
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 47
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=9
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 46
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=10
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 45
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=11
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 44
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=12
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 43
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=13
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 42
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=14
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 41
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=15
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 40
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=16
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 39
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=17
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 38
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=18
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 37
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=19
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 36
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=20
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 35
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=21
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 34
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=22
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 33
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=23
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 32
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=24
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 31
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=25
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 30
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=26
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 29
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=27
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 28
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=28
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 27
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=29
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 26
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=30
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 25
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=31
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 24
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=32
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 23
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=33
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 22
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=34
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 21
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=35
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 20
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=36
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 19
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=37
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 18
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=38
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 17
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=39
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 16
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=40
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 15
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=41
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 14
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=42
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 13
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=43
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 12
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=44
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 11
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=45
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 10
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=46
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 9
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=47
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 8
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=48
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 7
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=49
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 6
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=50
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 5
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=51
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 4
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=52
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 3
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=53
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 2
+  source_strength 1e+20
+end_source_group
+
+# sol face of UEDGE cell ix=54
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 1
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=1
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 86
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=2
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 87
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=3
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 88
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=4
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 89
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=5
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 90
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=6
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 91
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=7
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 92
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=8
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 93
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=9
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 94
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=10
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 95
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=11
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 96
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=12
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 97
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=13
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 98
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=44
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 99
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=45
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 100
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=46
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 101
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=47
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 102
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=48
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 103
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=49
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 104
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=50
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 105
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=51
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 106
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=52
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 107
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=53
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 108
+  source_strength 1e+20
+end_source_group
+
+# pfr face of UEDGE cell ix=54
+new_source_group
+  source_type puff
+  source_geom surface
+  source_species D
+  source_root_sp D
+  source_nflights 500000
+  specify_current
+  source_stratum 3
+  source_segment 109
+  source_strength 1e+20
+end_source_group
+

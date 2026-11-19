@@ -1,0 +1,4 @@
+# This is the UEDGE ENDD case
+uedge_file ../uedgeInfo/uedata.u
+ion_species  D+ C+ C+2 C+3 C+4 C+5 C+6
+polygon_file ./output/polygons.nc
