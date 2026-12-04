@@ -1,0 +1,75 @@
+symmetry cylindrical
+uedge_mesh ../uedgeInfo/uedata.u
+wallfile ../uedgeInfo/vesselwall
+bounds 0.75 2.5  0.0 3.1
+end_prep
+
+#new_zone vacuum
+new_zone plasma
+# polygon for the vaccum in the SOL:
+new_polygon
+   stratum 1
+# define auxiliary sector belonging to stratum 6
+      aux_stratum 6
+   edge * 31 31 reverse
+      end_aux_stratum
+   wall 1 0 174
+   print_polygon poly_1
+   triangulate_to_zones
+
+#new_zone vacuum
+new_zone plasma
+# polygon for the vaccum in the PFR:
+new_polygon
+   stratum 2
+   edge 0 13 0 0
+   edge 44 44 0 0 xcut
+   edge 44 54 0 0
+   wall 1 181 193
+   print_polygon poly_2
+   triangulate_to_zones
+
+new_zone solid
+# polygon for vessel wall above the divertor plates
+new_polygon
+   stratum 3
+   material C
+   recyc_coef 1.0
+   outer 0 1 2 3
+   wall 1 0 174 reverse
+   print_polygon poly_3
+   triangulate_polygon
+
+# polygon for divertor plates and PF wall
+new_polygon
+   stratum 4
+   material C
+   recyc_coef 1.0
+   outer 3 0
+   wall 1 0 0
+   edge 0 0 * reverse
+   wall 1 181 193 reverse
+   edge 54 54 *
+   wall 1 174
+   print_polygon poly_4
+   triangulate_polygon
+
+new_zone exit
+# polygon for core boundary
+new_polygon
+   stratum 5
+   edge 14 43 0 0
+   print_polygon poly_c
+   triangulate_to_zones	
+
+# define a diagnostic based on the auxiliary stratum defined above
+#
+new_diagnostic plasmavacuum
+   stratum 6
+end_diagnostic
+
+polygon_nc_file ./output/polygons.nc
+
+end
+
+

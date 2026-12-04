@@ -1,0 +1,26 @@
+# written by ../tools/make_wall_sources.py
+# plasma_file must come first: uedgeback then creates the two target-plate source
+# groups (1, 2); the recombination group is added after the groups below.
+plasma_file ./input/rb.in
+
+# group 3: recycling of the UEDGE ion flux through the outer boundary
+new_source_group
+  source_type plate
+  source_geom surface
+  source_species D
+  source_root_sp D+
+  source_nflights 100
+  specify_current
+  source_file ./input/wall_source_outer.in row
+end_source_group
+
+# group 4: recycling of the UEDGE ion flux through the PFR boundary
+new_source_group
+  source_type plate
+  source_geom surface
+  source_species D
+  source_root_sp D+
+  source_nflights 100
+  specify_current
+  source_file ./input/wall_source_pfr.in row
+end_source_group

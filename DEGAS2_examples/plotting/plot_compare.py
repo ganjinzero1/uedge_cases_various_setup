@@ -7,7 +7,7 @@ Default use: 1_uedge_novacuum vs 2_uedge_vacuum (same plasma and sources, withou
 with vacuum regions). Both cases need a 'neutral density' tally file. Only the cells of
 the UEDGE mesh are compared (cells outside it exist in one case only).
 
-Writes compare_<caseB>_<species>.<fmt> into caseA's figures/ (or --outdir): density of
+Writes compare_<caseB>_<species>.<fmt> (or --name) into caseA's figures/ (or --outdir): density of
 A, density of B (same colour scale) and the ratio B / A (densities below the colour
 scale are set to its minimum first, so the ratio is defined everywhere).
 """
@@ -42,6 +42,8 @@ def main():
     p.add_argument('--format', default='png')
     p.add_argument('--outdir', default=None)
     p.add_argument('--dpi', type=float, default=200)
+    p.add_argument('--name', default=None,
+                   help='figure name prefix (default compare_<caseB>)')
     args = p.parse_args()
     if not args.show:
         matplotlib.use('Agg')
@@ -72,11 +74,11 @@ def main():
         for a, v, c in zip(ax[:2], (va, vb), (A, B)):
             pc = dp.cell_patches(a, cells, np.clip(v, vmin, None), log=True,
                                  vmin=vmin, vmax=vmax)
-            a.set_title(f'{NAMES.get(sp, sp)}: {c.name}', fontsize=9)
+            a.set_title(f'{NAMES.get(sp, sp)}\n{c.name}', fontsize=8)
         fig.colorbar(pc, ax=ax[:2].tolist(), shrink=0.7, label=r'm$^{-3}$', pad=0.02)
         rc = dp.cell_patches(ax[2], cells, ratio, log=True, cmap='RdBu_r',
                              vmin=0.1, vmax=10)
-        ax[2].set_title(f'ratio {B.name} / {A.name}', fontsize=9)
+        ax[2].set_title(f'ratio  {B.name}\n/ {A.name}', fontsize=8)
         fig.colorbar(rc, ax=ax[2], shrink=0.7, pad=0.02, extend='both')
         for i, a in enumerate(ax):
             a.set_xlim(rm.min() - 0.05, rm.max() + 0.05)
@@ -88,7 +90,7 @@ def main():
               f'{((vb > vmin) & ~(va > vmin)).sum()} cells, only in {A.name}: '
               f'{((va > vmin) & ~(vb > vmin)).sum()} cells')
         out = argparse.Namespace(format=args.format, outdir=args.outdir, dpi=args.dpi)
-        save(fig, A, f'compare_{B.name}_{sp}', out)
+        save(fig, A, f'{args.name or "compare_" + B.name}_{sp}', out)
     if args.show:
         plt.show()
 

@@ -1,0 +1,31 @@
+# Wall recycling source: D+ current through the UEDGE PFR boundary (iy = 0), put on the wall
+# segments by tools/make_wall_sources.py (see input/wall_source_map.txt).
+# Table: uedge_wall_fluxes.txt; scale 1.0; projection normal.
+# F = incident D+ current (1/s, specify_current); T(1) = Te, T(2) = Ti (eV) and
+# V_PAR = sound speed (m/s) of the UEDGE boundary cells (current-weighted) give
+# the incident ion energy E = 3 Ti + (1/2 + phi_sheath) Te.
+#
+stratum
+  4  4  4  4  4  4
+  4  4  4  4  4  4
+  4  4
+segment
+  34  35  36  37  38  39
+  40  41  42  43  44  45
+  46  47
+F
+  1.46234e+18  5.77358e+19  1.14944e+20  1.70789e+20  1.26430e+20  9.18819e+19
+  1.02476e+20  1.05836e+18  1.05836e+18  7.34371e+17  1.03676e+18  8.53165e+17
+  8.53165e+17  2.09181e+19
+T(1)
+  1.21139e+00  1.27098e+00  1.39870e+00  1.62035e+00  1.93105e+00  2.24258e+00
+  2.57249e+00  2.36703e+00  2.36703e+00  2.36703e+00  2.36703e+00  2.36703e+00
+  2.36703e+00  2.11819e+00
+T(2)
+  1.21721e+00  1.28363e+00  1.42537e+00  1.68967e+00  2.12323e+00  2.63444e+00
+  3.32415e+00  3.30927e+00  3.30927e+00  3.30927e+00  3.30927e+00  3.30927e+00
+  3.30927e+00  3.10380e+00
+V_PAR
+  1.07851e+04  1.10604e+04  1.16272e+04  1.25846e+04  1.39292e+04  1.52766e+04
+  1.68013e+04  1.64885e+04  1.64885e+04  1.64885e+04  1.64885e+04  1.64885e+04
+  1.64885e+04  1.58111e+04

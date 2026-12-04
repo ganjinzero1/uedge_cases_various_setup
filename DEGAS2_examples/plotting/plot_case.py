@@ -7,10 +7,15 @@
 Figures go to <case>/figures/ (or DIR/<case>/ with --outdir):
 
   every case          geometry            UEDGE mesh, dg.in polygons, DEGAS2 cells
-  1_uedge_novacuum,   density_D, density_D2   neutral densities (plot_density.py)
-  2_uedge_vacuum
-  1_uedge_novacuum    compare_2_uedge_vacuum_D, _D2   with vs without vacuum region
-                      (plot_compare.py; when both cases have been run)
+  1, 2, 5a, 5b        density_D, density_D2   neutral densities (plot_density.py)
+  5a, 5b              wall_sources        UEDGE boundary flux -> wall segments
+                                          (plot_wall_sources.py)
+  1, 5a, 5b           compare_<other>_D, _D2  density of two cases and their ratio
+                      (plot_compare.py; when both cases have been run):
+                        1:  2_uedge_vacuum              (vacuum region)
+                        5a: 1_uedge_novacuum            (wall recycling, no vacuum)
+                        5b: 2_uedge_vacuum              (wall recycling, with vacuum)
+                            5a_uedge_novacuum_wallrecyc (vacuum region, with wall recycling)
   3_vnm, 4_vnm_pfr    vnm_density_D       vacuum density, all faces emitting
                       vnm_density_faces   vacuum density from single faces
                       vnm_matrix, vnm_rowsums, vnm_colsums   tele-transport matrix
@@ -26,7 +31,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
-CASES = ['1_uedge_novacuum', '2_uedge_vacuum', '3_vnm', '4_vnm_pfr']
+CASES = ['1_uedge_novacuum', '2_uedge_vacuum', '3_vnm', '4_vnm_pfr',
+         '5a_uedge_novacuum_wallrecyc', '5b_uedge_vacuum_wallrecyc']
+# comparison figures of a case: (case A, case B) -> ratio B / A
+COMPARE = {
+    '1_uedge_novacuum': [('1_uedge_novacuum', '2_uedge_vacuum')],
+    '5a_uedge_novacuum_wallrecyc': [('1_uedge_novacuum', '5a_uedge_novacuum_wallrecyc')],
+    '5b_uedge_vacuum_wallrecyc': [('2_uedge_vacuum', '5b_uedge_vacuum_wallrecyc'),
+                                  ('5a_uedge_novacuum_wallrecyc', '5b_uedge_vacuum_wallrecyc')],
+}
 
 
 def run(script, *args):
@@ -55,18 +68,24 @@ def main():
             print(f'{case.name}: not run yet, skipped')
             continue
         print(case.name)
+        outdir = Path(a.outdir).resolve() / case.name if a.outdir else case / 'figures'
         opts = ['--format', a.format, '--dpi', a.dpi]
         if a.outdir:
-            opts += ['--outdir', Path(a.outdir).resolve() / case.name]
+            opts += ['--outdir', outdir]
         ok &= run('plot_geometry.py', case, *opts)
         if (case / 'scripts/exit_matrix.py').exists():          # VNM case
             ok &= run('plot_vnm_density.py', case, *opts)
             ok &= run('plot_vnm_matrix.py', case, *opts)
         else:
             ok &= run('plot_density.py', case, *opts)
-            other = case.parent / '2_uedge_vacuum'
-            if case.name == '1_uedge_novacuum' and (other / 'output').is_dir():
-                ok &= run('plot_compare.py', case, other, *opts)
+            if (case / 'input/wall_source_map.txt').exists():
+                ok &= run('plot_wall_sources.py', case, *opts)
+            for A, B in COMPARE.get(case.name, []):
+                A, B = case.parent / A, case.parent / B
+                other = A if B == case else B
+                if (A / 'output').is_dir() and (B / 'output').is_dir():
+                    ok &= run('plot_compare.py', A, B, '--format', a.format, '--dpi', a.dpi,
+                              '--outdir', outdir, '--name', f'compare_{other.name}')
     sys.exit(0 if ok else 1)
 
 

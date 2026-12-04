@@ -1,0 +1,98 @@
+  Tally             1
+  Group             0
+  Rank 1 :      * +
+  Rank 2 :      * +
+  Order 1  2
+  File tallies/current_incident_on_wall
+ --------------------------------------------------------
+  Tally             2
+  Group             0
+  Rank 1 :      * +
+  Rank 2 :      * +
+  Order 1  2
+  File tallies/current_emitted_from_wall
+ --------------------------------------------------------
+  Tally             3
+  Group             0
+  Rank 1 :      *  
+  File tallies/total_current_incident_on_wall
+ --------------------------------------------------------
+  Tally             4
+  Group             0
+  Rank 1 :      *  
+  File tallies/total_current_emitted_from_wall
+ --------------------------------------------------------
+  Tally             5
+  Group             0
+  Rank 1 :      * +
+  Rank 2 :      * +
+  Order 1  2
+  File tallies/energy_current_incident_on_wall
+ --------------------------------------------------------
+  Tally             6
+  Group             0
+  Rank 1 :      * +
+  Rank 2 :      * +
+  Order 1  2
+  File tallies/energy_current_emitted_from_wall
+ --------------------------------------------------------
+  Tally             7
+  Group             0
+  Rank 1 :      4 5
+  Rank 2 :      * +
+  Rank 3 :      * +
+  Order 1  2  3
+  File tallies/wall_energy_spectrum_isp45
+ --------------------------------------------------------
+  Tally             8
+  Group             0
+  Rank 1 :      4 5
+  Rank 2 :      * +
+  Rank 3 :      * +
+  Order 1  2  3
+  File tallies/wall_angle_spectrum_isp45
+ --------------------------------------------------------
+  Tally             9
+  Group             0
+  Rank 1 :      * +  
+  Rank 2 :      * +  
+  File tallies/exit_current
+ --------------------------------------------------------
+  Tally             10
+  Group             0
+  Rank 1 :      *  
+  File tallies/total_exit_current
+ --------------------------------------------------------
+  Tally            11
+  Group             0
+  Rank 1 :      * +
+  Rank 2 :      * +
+  Order 1  2
+  File tallies/neutral_density
+ --------------------------------------------------------
+  Tally            15
+  Group             0
+  Rank 1 :      * +
+  Rank 2 :      * +
+  Order 1  2
+  File tallies/neutral_pressure
+ --------------------------------------------------------
+  Tally            16
+  Group             0
+  Rank 1 :      * +
+  Rank 2 :      2 +
+  Order 1  2
+  File tallies/ion_source_rate
+ --------------------------------------------------------
+  Tally            17
+  Group             0
+  Rank 1 :      *  
+  Rank 2 :      *  
+  Order 1  2
+  File tallies/total_ion_source_rate_by_reaction
+ --------------------------------------------------------
+  Tally            19
+  Group             0
+  Rank 1 :      *  
+  File tallies/total_ion_source_rate
+ --------------------------------------------------------

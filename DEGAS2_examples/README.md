@@ -1,6 +1,6 @@
 # DEGAS2 example cases (UEDGE coupling and vacuum neutral model)
 
-Four ready-to-run cases for the Monte-Carlo neutral transport code DEGAS2 on a UEDGE
+Six ready-to-run cases for the Monte-Carlo neutral transport code DEGAS2 on a UEDGE
 plasma solution, with stored reference results, a run script, plotting scripts and a
 reference of the input options. DEGAS2 itself is **not** included: you need your own
 DEGAS2 checkout (licensed separately). This folder only holds input files, data and
@@ -33,9 +33,9 @@ python3 plotting/plot_case.py all                    # figures in <case>/figures
 
 ## 1. What is here
 
-### The four cases
+### The cases
 
-All four use the same UEDGE solution: the single-null case `nomol_tg_lores` (54×31 grid,
+All cases use the same UEDGE solution: the single-null case `nomol_tg_lores` (54×31 grid,
 deuterium plasma), stored in `uedgeInfo/uedata.u`.
 
 | case | what it computes | DEGAS2 build | runtime |
@@ -44,9 +44,13 @@ deuterium plasma), stored in `uedgeInfo/uedata.u`.
 | [`2_uedge_vacuum/`](2_uedge_vacuum/README.md) | Neutrals on the UEDGE grid **plus the vacuum regions** between the grid and the vessel wall (main SOL and private-flux region): the standard DEGAS2–UEDGE setup. | `uedge` | ~10 s |
 | [`3_vnm/`](3_vnm/README.md) | **Vacuum neutral model (VNM)**, outer wall. Vacuum region only, no plasma. D atoms are launched from each of the 54 faces of the UEDGE outer boundary and followed until they re-enter the UEDGE domain. Result: the 54×54 tele-transport matrix that UEDGE's VNM uses as a boundary condition. | `default` | ~20 min (500k flights/source); ~15 s quick test |
 | [`4_vnm_pfr/`](4_vnm_pfr/README.md) | VNM for the outer wall **and the private-flux region** (two separate vacuum regions, 78 sources): outer-wall (54×54) and PFR (24×24) matrices. | `default` | ~23 min; ~1 min quick test |
+| [`5a_uedge_novacuum_wallrecyc/`](5a_uedge_novacuum_wallrecyc/README.md) | Case 1 **plus wall recycling**: the UEDGE ion flux through the outer and PFR boundaries is recycled as `plate` sources on those boundaries (one wall segment per UEDGE face, no mapping). | `uedge` | ~10 s |
+| [`5b_uedge_vacuum_wallrecyc/`](5b_uedge_vacuum_wallrecyc/README.md) | Case 2 **plus wall recycling**: the same boundary fluxes, put on the real vessel and PF walls behind the vacuum region (each UEDGE face projected along the boundary normal). | `uedge` | ~10 s |
 
-Cases 1 and 2 share all plasma and physics inputs and differ only in the geometry, so
-comparing them shows the effect of the vacuum region. Each case README describes its
+Cases 1, 2, 5a and 5b share all plasma and physics inputs. Cases 1 and 2 (and 5a and
+5b) differ only in the geometry, so comparing them shows the effect of the vacuum
+region; 5a and 5b add the wall-recycling sources to 1 and 2. The target-recycling and
+recombination sources are the same in all four. Each case README describes its
 geometry, sources and reference in detail.
 
 ### Folder layout
@@ -56,7 +60,9 @@ README.md            this file
 run_examples.sh      run all (or one) of the cases and check them against the references
 data/                atomic and PMI (wall-interaction) data, shared by all cases
 uedgeInfo/           shared UEDGE input: uedata.u (UEDGE solution), vesselwall (wall file),
-                     uedge_northbound_R/Z (nodes of the UEDGE outer boundary, used by 3_vnm)
+                     uedge_northbound_R/Z (nodes of the UEDGE outer boundary, used by 3_vnm),
+                     uedge_wall_fluxes.txt (UEDGE ion flux through the outer and PFR
+                     boundaries, used by 5a and 5b)
 <case>/
   README.md          geometry, sources, results and reference of this case
   case.conf          which DEGAS2 build, which input files (read by tools/run_degas2.sh)
@@ -65,10 +71,11 @@ uedgeInfo/           shared UEDGE input: uedata.u (UEDGE solution), vesselwall (
   scripts/           (VNM cases) input generation and matrix assembly
   reference/         reference tallies (and transport matrix)
 tools/               run_degas2.sh, check_reference.py, clean.sh, build_degas2.sh,
-                     set_nflights.py, list_options.py
+                     set_nflights.py, list_options.py, uedge_wall_fluxes.py (needs UEDGE),
+                     make_wall_sources.py (wall-recycling sources of 5a, 5b)
 plotting/            plot_case.py (all figures of a case) and the scripts it calls:
                      plot_geometry.py, plot_density.py, plot_compare.py,
-                     plot_vnm_density.py, plot_vnm_matrix.py
+                     plot_wall_sources.py, plot_vnm_density.py, plot_vnm_matrix.py
 pylib/degas2py/      Python readers for DEGAS2 output, used by the plots (see pylib/README.md)
 templates/           pr.input_D_all_options: pr.input with every D / D2 reaction and PMI
 example_figures/<case>/  DEGAS2 results of the showcase runs (figures shown in the READMEs)
@@ -150,8 +157,8 @@ right one from `BUILD=` in each case's `case.conf`.
 ### 3.1 All cases at once
 
 ```bash
-./run_examples.sh              # cases 1 and 2 (~10 s each), quick tests of 3 and 4
-./run_examples.sh 2            # one case (1, 2, 3 or 4)
+./run_examples.sh              # cases 1, 2, 5a, 5b (~10 s each), quick tests of 3 and 4
+./run_examples.sh 2            # one case (1, 2, 3, 4, 5a or 5b)
 ./run_examples.sh 3 full       # VNM case at reference statistics (500k flights/source)
 PYTHON=/path/to/python ./run_examples.sh     # python with numpy + h5py (default python3)
 ```
@@ -182,7 +189,8 @@ The runs as shipped are **quick showcases**, not production runs:
 
 | case | flights as run by `./run_examples.sh` | reference |
 |---|---|---|
-| 1, 2 | 100 per target-recycling source group (3 groups) | same |
+| 1, 2 | 100 per source group (2 targets + recombination) | same |
+| 5a, 5b | 100 per source group (2 targets + 2 walls + recombination) | same |
 | 3, 4 | 5000 per boundary face (`quick`) | 500 000 per face |
 
 All figures in this README come from these quick runs, so their noise (e.g. speckled
@@ -201,6 +209,16 @@ python3 plotting/plot_case.py 2_uedge_vacuum
 ```
 (1000 flights per group take about 10 s; rerunning the background step resets the number
 to 100. Sources added to `db.in` by hand take `source_nflights`.)
+
+**Cases 5a and 5b.** The same for the target groups (1, 2) and recombination (5); the
+wall groups (3, 4) are defined in `db.in` and take their number from it:
+
+```bash
+python3 tools/make_wall_sources.py 5b_uedge_vacuum_wallrecyc --nflights 10000  # needs output/dg.nc
+tools/run_degas2.sh 5b_uedge_vacuum_wallrecyc background
+python3 tools/set_nflights.py 5b_uedge_vacuum_wallrecyc 10000 --groups 1 2 5
+tools/run_degas2.sh 5b_uedge_vacuum_wallrecyc tallysetup flighttest browse
+```
 
 **Cases 3 and 4.** The number is set in `input/db.in` by the input generator:
 
@@ -318,8 +336,9 @@ Figures go to `<case>/figures/` (`--outdir DIR` writes to `DIR/<case>/`):
 | figure | cases | script | content |
 |---|---|---|---|
 | `geometry` | all | `plot_geometry.py` | (a) UEDGE mesh and walls, (b) polygons of `dg.in`, (c) cells in which DEGAS2 tracks neutrals |
-| `density_D`, `density_D2` | 1, 2 | `plot_density.py` | D atom / D2 molecule density |
-| `compare_2_uedge_vacuum_D`, `_D2` | 1 | `plot_compare.py` | case 1 vs case 2 on the UEDGE grid: both densities and their ratio |
+| `density_D`, `density_D2` | 1, 2, 5a, 5b | `plot_density.py` | D atom / D2 molecule density |
+| `compare_<other case>_D`, `_D2` | 1, 5a, 5b | `plot_compare.py` | two cases on the UEDGE grid: both densities and their ratio (1: vs 2; 5a: vs 1; 5b: vs 2 and vs 5a) |
+| `wall_sources` | 5a, 5b | `plot_wall_sources.py` | UEDGE boundary faces and the wall segments their ion current is recycled on |
 | `vnm_density_D` | 3, 4 | `plot_vnm_density.py` | D density in the vacuum, all faces emitting |
 | `vnm_density_faces` | 3, 4 | `plot_vnm_density.py` | D density from single emitting faces (marked in magenta) |
 | `vnm_matrix`, `vnm_rowsums`, `vnm_colsums` (+ `_pf`) | 3, 4 | `plot_vnm_matrix.py` | tele-transport matrix, returned fraction per source face, received fraction per face (case 4 also for the PFR) |
@@ -347,6 +366,12 @@ targets the two agree within the noise; with the vacuum region, atoms also reach
 SOL through the vacuum (ratio > 10 on the outboard side):
 
 ![case 1 vs case 2](example_figures/1_uedge_novacuum/compare_2_uedge_vacuum_D.png)
+
+**Wall-recycling sources** (`5b_uedge_vacuum_wallrecyc`). The UEDGE ion current through
+the outer and PFR boundaries (thin, inner lines) and the vessel / PF wall segments it is
+recycled on (thick, outer lines); grey lines show where each face lands on the wall:
+
+![wall sources, 5b_uedge_vacuum_wallrecyc](example_figures/5b_uedge_vacuum_wallrecyc/wall_sources.png)
 
 **VNM: density from single emitting faces** (`4_vnm_pfr`). Where the atoms launched from
 one face of the UEDGE boundary (magenta) go before they re-enter the UEDGE domain:
@@ -376,8 +401,8 @@ columns = receiving face, normalised to the source strength):
 ### 4.4 Checking against the references
 
 `tools/check_reference.py <case>`:
-- cases 1, 2: DEGAS2 has a fixed random seed, so with the same inputs and build every
-  tally file must be **identical** to `reference/tallies/`;
+- cases 1, 2, 5a, 5b: DEGAS2 has a fixed random seed, so with the same inputs and build
+  every tally file must be **identical** to `reference/tallies/`;
 - cases 3, 4: the matrix is compared element by element with the 500k-flight reference.
   The rms of the normalised difference (z) should be about 1 (pure Monte-Carlo noise).
 
@@ -518,6 +543,25 @@ end_source_group
 
 `3_vnm/input/db.in` is a working example with 54 surface puffs (one per face).
 `recomb` sources are added automatically when `hrecombine` is in `pr.input`.
+
+**Wall recycling of the UEDGE boundary flux** (cases 5a, 5b). `uedata.u` holds only the
+target fluxes, so the ion flux through the outer and PFR boundaries is taken from the
+UEDGE solution and added as `plate` source groups (strength = incident ion current) in
+two steps:
+
+```bash
+python3 tools/uedge_wall_fluxes.py <uedge case dir>     # needs UEDGE + uetools; writes
+                                                        # uedgeInfo/uedge_wall_fluxes.txt
+tools/run_degas2.sh <case> datasetup problemsetup geometry
+python3 tools/make_wall_sources.py <case>               # input/wall_source_*.in, db.in
+```
+`make_wall_sources.py` finds the wall segments behind each UEDGE boundary in
+`output/dg.nc` and moves each face onto them along the boundary normal (no change when
+the wall is the UEDGE boundary, as in 5a). The source files use the `row` format:
+`stratum`, `segment`, `F` (current), and `T(1)` = Te, `T(2)` = Ti (eV), `V_PAR` (m/s) of
+the UEDGE boundary cells, from which defineback computes the sheath energy of the
+incident ions. A `plate` source needs a material surface: the transparent UEDGE
+boundary of case 2 cannot carry one (`defineback` drops such a group with 0 segments).
 
 ### 5.4 `rb.in` (uedge build): plasma
 

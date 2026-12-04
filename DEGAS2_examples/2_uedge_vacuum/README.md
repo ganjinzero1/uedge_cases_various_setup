@@ -4,6 +4,10 @@ Neutral transport on the UEDGE grid (`uedge_mesh`) extended by the vacuum region
 between the grid and the vessel wall. The plasma background and the plate-recycling
 sources come from the UEDGE solution. **Build: `uedge`** (uedgeback).
 
+[`5b_uedge_vacuum_wallrecyc`](../5b_uedge_vacuum_wallrecyc/README.md) is this case plus
+recycling of the UEDGE ion flux through the outer and PFR boundaries (put on the vessel
+and PF walls).
+
 ## Geometry (`input/dg.in`)
 
 | stratum | zone | made of | role |

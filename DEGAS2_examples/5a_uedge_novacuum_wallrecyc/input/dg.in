@@ -1,0 +1,63 @@
+# DEGAS2 geometry on the UEDGE grid only (no vacuum region).
+# All volume outside the UEDGE mesh is solid; neutrals that reach a mesh boundary
+# are reflected/re-emitted there (recyc_coef) or leave through the core boundary.
+#
+# UEDGE mesh: nx = 54, ny = 31 (DEGAS2 node indices ix = 0..54, iy = 0..31)
+#   iy = 31        : outer ("north") boundary = main-chamber side of the SOL
+#   iy = 0, ix 14-43: core boundary;  iy = 0, ix 0-13 and 44-54: PFR boundary
+#   ix = 0 / ix = 54: inner / outer target
+symmetry cylindrical
+uedge_mesh ../uedgeInfo/uedata.u
+bounds 0.75 2.5  0.0 3.1
+end_prep
+
+new_zone solid
+# material / recyc_coef must be given inside new_polygon (set before it they are
+# ignored and the surface becomes purely absorbing)
+
+# stratum 1: main-chamber wall = everything between the UEDGE outer boundary and
+# the universal cell, above the targets
+new_polygon
+   stratum 1
+   material C
+   recyc_coef 1.0
+   outer 0 1 2 3
+   edge * 31 31 reverse
+   print_polygon poly_1
+   triangulate_polygon
+
+# stratum 2: PFR wall = region under the PFR boundary, closed by the straight line
+# between the two strike points (ix=54,iy=0) -> (ix=0,iy=0)
+new_polygon
+   stratum 2
+   material C
+   recyc_coef 1.0
+   edge 0 13 0 0
+   edge 44 44 0 0 xcut
+   edge 44 54 0 0
+   print_polygon poly_2
+   triangulate_polygon
+
+# stratum 3: targets = bottom of the universal cell, bounded above by the inner
+# target, the strike-point line and the outer target
+new_polygon
+   stratum 3
+   material C
+   recyc_coef 1.0
+   outer 3 0
+   edge 0 0 * reverse
+   edge 54 54 *
+   print_polygon poly_3
+   triangulate_polygon
+
+new_zone exit
+# stratum 4: core boundary (absorbing)
+new_polygon
+   stratum 4
+   edge 14 43 0 0
+   print_polygon poly_c
+   triangulate_to_zones
+
+polygon_nc_file ./output/polygons.nc
+
+end

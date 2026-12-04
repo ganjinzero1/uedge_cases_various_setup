@@ -2,8 +2,9 @@
 
     python tools/check_reference.py <case_dir>
 
-- 1_uedge_novacuum, 2_uedge_vacuum: DEGAS2 is deterministic (fixed seed), so with the same
-  inputs every file in tallies/ must be identical to reference/tallies/.
+- 1_uedge_novacuum, 2_uedge_vacuum, 5a_uedge_novacuum_wallrecyc, 5b_uedge_vacuum_wallrecyc:
+  DEGAS2 is deterministic (fixed seed), so with the same inputs every file in tallies/
+  must be identical to reference/tallies/.
 - 3_vnm, 4_vnm_pfr: builds output/transport_matrix.h5 (scripts/exit_matrix.py)
   and compares it with reference/transport_matrix.h5 (500000 flights/group) with
   a z-test, so runs with fewer flights can be checked too (4_vnm_pfr: outer-wall

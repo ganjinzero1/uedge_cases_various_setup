@@ -10,6 +10,9 @@ This is the geometry closest to what UEDGE's fluid neutral model sees (wall BCs 
 directly on the grid boundary), so it is the natural DEGAS2 reference for kinetic-vs-fluid
 neutral comparisons without the extra physics of a vacuum region.
 
+[`5a_uedge_novacuum_wallrecyc`](../5a_uedge_novacuum_wallrecyc/README.md) is this case plus
+recycling of the UEDGE ion flux through the outer and PFR boundaries.
+
 ## Geometry (`input/dg.in`)
 
 | stratum | zone | made of | role |
